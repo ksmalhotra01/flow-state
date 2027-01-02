@@ -40,7 +40,7 @@ btn.addEventListener('mouseleave', () => {
   btn.style.transform = 'scale(1)'
 })
 btn.addEventListener('click', () => {
-  window.open(`${FLOWSTATE_URL}/dashboard?problem=${encodeURIComponent(slug)}`, '_blank')
+  window.open(`${FLOWSTATE_URL}/dashboard/prep?problem=${encodeURIComponent(slug)}`, '_blank')
 })
 
 document.body.appendChild(btn)
