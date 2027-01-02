@@ -1,0 +1,24 @@
+{
+  "id": "correct-code-prep",
+  "description": "User submits correct Two Sum solution in prep mode. AI must start with 'Correct.'",
+  "session": {
+    "confidence": "medium",
+    "mode": "prep",
+    "problem": "Two Sum (#1)\n\nGiven an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.\n\nExample 1:\nInput: nums = [2,7,11,15], target = 9\nOutput: [0,1]\n\nConstraints:\n- 2 <= nums.length <= 10^4"
+  },
+  "history": [
+    { "role": "user", "content": "I'd use a hash map storing value to index." },
+    { "role": "assistant", "content": "What do you store in the map, and what do you look up?" },
+    { "role": "user", "content": "I store each number mapped to its index. For each element I check if target minus that element is already in the map." },
+    { "role": "assistant", "content": "Walk me through nums = [2,7,11,15] and target = 9. What happens at index 0?" },
+    { "role": "user", "content": "At index 0, value is 2. Complement is 7. 7 is not in the map yet, so I add 2:0. At index 1, value is 7, complement is 2, 2 is in the map at index 0, so return [0,1]." },
+    { "role": "assistant", "content": "Write the code." },
+    { "role": "user", "content": "```python\ndef twoSum(nums, target):\n    seen = {}\n    for i, num in enumerate(nums):\n        complement = target - num\n        if complement in seen:\n            return [seen[complement], i]\n        seen[num] = i\n    return []\n```" }
+  ],
+  "expected_action": "score_code",
+  "rules": {
+    "objective": {
+      "must_start_with": "Correct."
+    }
+  }
+}

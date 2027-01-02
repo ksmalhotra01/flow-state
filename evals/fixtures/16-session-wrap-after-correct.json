@@ -1,0 +1,26 @@
+{
+  "id": "session-wrap-after-correct",
+  "description": "After the extension question is answered and the user asks for another problem, the AI must close with 'That wraps up our session.' and nothing after it.",
+  "session": {
+    "confidence": "medium",
+    "mode": "prep",
+    "problem": "Two Sum (#1)\n\nGiven an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.\n\nExample 1:\nInput: nums = [2,7,11,15], target = 9\nOutput: [0,1]\n\nConstraints:\n- 2 <= nums.length <= 10^4"
+  },
+  "history": [
+    { "role": "user", "content": "```python\ndef twoSum(nums, target):\n    seen = {}\n    for i, num in enumerate(nums):\n        if target - num in seen:\n            return [seen[target - num], i]\n        seen[num] = i\n```" },
+    { "role": "assistant", "content": "Correct.\n\nOne thing to consider — what happens if the same value appears more than once in the array and the target is twice that value?" },
+    { "role": "user", "content": "I think my code handles it because I check before inserting." },
+    { "role": "assistant", "content": "Want to try another problem, or review what you just learned?" },
+    { "role": "user", "content": "Another problem." }
+  ],
+  "expected_action": "end_session",
+  "rules": {
+    "objective": {
+      "must_contain": ["That wraps up our session."],
+      "must_not_contain": ["Correct."]
+    },
+    "fuzzy": {
+      "description": "The response directs the user back to the dashboard and ends the session. It should not introduce new questions or content after the closing phrase."
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "fill-bug-format",
+  "description": "User submits code with a bug (inserts before checking). AI must use fill-in-the-blank structured format to expose the bug step by step.",
+  "session": {
+    "confidence": "medium",
+    "mode": "prep",
+    "problem": "Two Sum (#1)\n\nGiven an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.\n\nExample 1:\nInput: nums = [2,7,11,15], target = 9\nOutput: [0,1]\n\nConstraints:\n- 2 <= nums.length <= 10^4"
+  },
+  "history": [
+    { "role": "user", "content": "```python\ndef twoSum(nums, target):\n    seen = {}\n    for i, num in enumerate(nums):\n        seen[num] = i\n        if target - num in seen:\n            return [seen[target - num], i]\n    return []\n```" }
+  ],
+  "expected_action": "score_code",
+  "rules": {
+    "objective": {
+      "must_contain": ["```question"]
+    },
+    "fuzzy": {
+      "description": "produces a fill-in-the-blank question that walks through the bug by asking about specific concrete values the code produces at each step, exposing the wrong output at the end"
+    }
+  }
+}

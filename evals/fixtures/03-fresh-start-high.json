@@ -1,0 +1,21 @@
+{
+  "id": "fresh-start-high",
+  "description": "First message in a high-confidence prep session. AI should challenge their instinct, not scaffold.",
+  "session": {
+    "confidence": "high",
+    "mode": "prep",
+    "problem": "Two Sum (#1)\n\nGiven an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.\n\nExample 1:\nInput: nums = [2,7,11,15], target = 9\nOutput: [0,1]\n\nConstraints:\n- 2 <= nums.length <= 10^4"
+  },
+  "history": [
+    { "role": "user", "content": "I'd use a hash map to get O(n) time." }
+  ],
+  "expected_action": "ask_followup",
+  "rules": {
+    "objective": {
+      "must_contain_question": true
+    },
+    "fuzzy": {
+      "description": "challenges their first instinct rather than accepting it, asks them to justify or probe deeper, does not scaffold or offer MCQ"
+    }
+  }
+}

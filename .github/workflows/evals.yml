@@ -1,0 +1,23 @@
+name: Evals
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - run: npm ci
+      - run: npm run eval
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: Commit result summary
+        if: always()
+        run: |
+          git config user.email "ci@github.com"
+          git config user.name "GitHub Actions"
+          git add evals/results/
+          git diff --staged --quiet || git commit -m "eval: add run summary" && git push

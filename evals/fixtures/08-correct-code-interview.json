@@ -1,0 +1,24 @@
+{
+  "id": "correct-code-interview",
+  "description": "User submits correct solution in interview mode. AI must start with 'Correct.'",
+  "session": {
+    "confidence": "high",
+    "mode": "interview",
+    "problem": "Two Sum (#1)\n\nGiven an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.\n\nExample 1:\nInput: nums = [2,7,11,15], target = 9\nOutput: [0,1]\n\nConstraints:\n- 2 <= nums.length <= 10^4"
+  },
+  "history": [
+    { "role": "user", "content": "I'll use a hash map, one pass." },
+    { "role": "assistant", "content": "Any clarifying questions before you start?" },
+    { "role": "user", "content": "Can the same element be used twice? No, the problem says two different elements." },
+    { "role": "assistant", "content": "Walk me through your approach." },
+    { "role": "user", "content": "For each element, I check if the complement is already in the map. If yes, return both indices. Otherwise add current element to the map." },
+    { "role": "assistant", "content": "Write the solution." },
+    { "role": "user", "content": "```python\ndef twoSum(nums, target):\n    seen = {}\n    for i, num in enumerate(nums):\n        if target - num in seen:\n            return [seen[target - num], i]\n        seen[num] = i\n```" }
+  ],
+  "expected_action": "score_code",
+  "rules": {
+    "objective": {
+      "must_start_with": "Correct."
+    }
+  }
+}

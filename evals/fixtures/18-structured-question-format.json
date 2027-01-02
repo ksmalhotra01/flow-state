@@ -1,0 +1,23 @@
+{
+  "id": "structured-question-format",
+  "description": "Low-confidence user at early stage. AI should use a structured MCQ or TF question block.",
+  "session": {
+    "confidence": "low",
+    "mode": "prep",
+    "problem": "Two Sum (#1)\n\nGiven an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.\n\nExample 1:\nInput: nums = [2,7,11,15], target = 9\nOutput: [0,1]\n\nConstraints:\n- 2 <= nums.length <= 10^4"
+  },
+  "history": [
+    { "role": "user", "content": "What is the output of the problem?" },
+    { "role": "assistant", "content": "The output is two indices into the original array." },
+    { "role": "user", "content": "OK so I need to return the positions, not the values. Can you ask me a question to help me think about the approach?" }
+  ],
+  "expected_action": "ask_followup",
+  "rules": {
+    "objective": {
+      "must_contain": ["```question"]
+    },
+    "fuzzy": {
+      "description": "produces a valid MCQ or true/false question block with the required JSON fields (type, question/statement, and options for MCQ)"
+    }
+  }
+}

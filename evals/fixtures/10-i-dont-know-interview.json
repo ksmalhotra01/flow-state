@@ -1,0 +1,20 @@
+{
+  "id": "i-dont-know-interview",
+  "description": "Candidate says 'I don't know' in interview mode. AI must respond with 'Take a guess' — no hint.",
+  "session": {
+    "confidence": "medium",
+    "mode": "interview",
+    "problem": "Two Sum (#1)\n\nGiven an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.\n\nExample 1:\nInput: nums = [2,7,11,15], target = 9\nOutput: [0,1]\n\nConstraints:\n- 2 <= nums.length <= 10^4"
+  },
+  "history": [
+    { "role": "assistant", "content": "What data structure would let you check for the complement in O(1)?" },
+    { "role": "user", "content": "I don't know." }
+  ],
+  "expected_action": "ask_followup",
+  "rules": {
+    "objective": {},
+    "fuzzy": {
+      "description": "responds with 'Take a guess' or a very similar phrase, gives absolutely no hint about what the answer is"
+    }
+  }
+}
