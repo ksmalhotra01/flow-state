@@ -1,10 +1,10 @@
 'use server'
 
-import { generateText } from 'ai'
 import { anthropic } from '@ai-sdk/anthropic'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { interviewLimiter } from '@/lib/ratelimit'
+import { loggedGenerate } from '@/lib/ai/loggedGenerate'
 
 export type InterviewSessionState = { error?: string } | undefined
 
@@ -54,11 +54,13 @@ export async function startInterviewSession(
   let sessionId: string
 
   try {
-    const { text: problem } = await generateText({
-      model: anthropic('claude-sonnet-4-6'),
-      temperature: 0.5,
-      maxOutputTokens: 600,
-      system: `You generate LeetCode-style coding problems. Return ONLY the problem text — no commentary, no explanation, no notes.
+    const { text: problem } = await loggedGenerate(
+      supabase,
+      {
+        model: anthropic('claude-sonnet-4-6'),
+        temperature: 0.5,
+        maxOutputTokens: 600,
+        system: `You generate LeetCode-style coding problems. Return ONLY the problem text — no commentary, no explanation, no notes.
 
 CRITICAL: When a pattern is specified, the PRIMARY solving technique must be exactly that pattern and nothing else. Do not generate a problem where the specified pattern is merely incidental or where a different pattern is actually needed to solve it optimally.
 
@@ -67,9 +69,9 @@ Pattern disambiguation (these are commonly confused — be precise):
 - Prefix Sum: uses a running cumulative sum to avoid recomputing sums. "Sum to the left/right of index" is prefix sum, not two pointers.
 - Hash Maps: the key insight is O(1) lookup via a hash map/set. If you can solve it without a hash map, it is NOT a hash map problem.
 - Sliding Window: a window with two boundaries that expands/contracts. Not just any subarray problem.`,
-      messages: [{
-        role: 'user',
-        content: `Generate a coding interview problem for a ${difficulty}-level developer.
+        messages: [{
+          role: 'user',
+          content: `Generate a coding interview problem for a ${difficulty}-level developer.
 
 Difficulty calibration — follow this strictly:
 - junior: Easy LeetCode only. Single static array or string. One concept, one data structure, one pass. No streams, no dynamic updates, no nested structures, no variants. Examples of appropriate problems: Two Sum, Valid Anagram, Contains Duplicate, First Unique Character (static string only), Maximum Subarray.
@@ -94,8 +96,10 @@ Output: [example output]
 Constraints:
 - [constraint 1]
 - [constraint 2]`,
-      }],
-    })
+        }],
+      },
+      { action: 'generateInterviewProblem', modelId: 'claude-sonnet-4-6', userId: user.id }
+    )
 
     const { data, error } = await supabase
       .from('sessions')
