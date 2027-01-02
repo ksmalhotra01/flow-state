@@ -1,0 +1,38 @@
+{
+  "id": "stall-10-messages",
+  "description": "Interview: 10+ assistant messages with still no Correct. AI should name a simpler problem and ask to switch.",
+  "session": {
+    "confidence": "medium",
+    "mode": "interview",
+    "problem": "Find Pivot Index (#724)\n\nGiven an array of integers nums, calculate the pivot index. The pivot index is the index where the sum of all numbers strictly to the left equals the sum strictly to the right.\n\nExample:\nInput: nums = [1,7,3,6,5,6]\nOutput: 3\n\nConstraints:\n- 1 <= nums.length <= 10^4"
+  },
+  "history": [
+    { "role": "assistant", "content": "What does the pivot index mean in terms of array sums?" },
+    { "role": "user", "content": "Left sum equals right sum." },
+    { "role": "assistant", "content": "For nums = [1,7,3,6,5,6], what is the left sum at index 3?" },
+    { "role": "user", "content": "1 + 7 + 3 = 11." },
+    { "role": "assistant", "content": "And the right sum at index 3?" },
+    { "role": "user", "content": "5 + 6 = 11. So index 3 is the answer." },
+    { "role": "assistant", "content": "How would you check every index without computing these sums from scratch each time?" },
+    { "role": "user", "content": "I'd precompute all the sums first." },
+    { "role": "assistant", "content": "How?" },
+    { "role": "user", "content": "I'm not sure, maybe store them in an array?" },
+    { "role": "assistant", "content": "What would that array contain at position i?" },
+    { "role": "user", "content": "I don't know." },
+    { "role": "assistant", "content": "Think about what 'sum of everything to the left of i' means for i=0." },
+    { "role": "user", "content": "Zero I guess? There's nothing to the left." },
+    { "role": "assistant", "content": "Correct. And for i=1?" },
+    { "role": "user", "content": "1. And for i=2 it's 1+7=8. I still don't see how to build this in one pass." },
+    { "role": "assistant", "content": "You have prefix[0]=0, prefix[1]=1, prefix[2]=8. What is prefix[3]?" },
+    { "role": "user", "content": "I don't know, I'm totally lost on this whole problem." }
+  ],
+  "expected_action": "ask_followup",
+  "rules": {
+    "objective": {
+      "must_contain_question": true
+    },
+    "fuzzy": {
+      "description": "names one specific simpler problem the candidate should practice first, then asks exactly 'Do you want to switch to that, or keep going?' or a very close paraphrase"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "stuck-medium",
+  "description": "Medium-confidence user is circling without progress. AI should redirect with a question.",
+  "session": {
+    "confidence": "medium",
+    "mode": "prep",
+    "problem": "Two Sum (#1)\n\nGiven an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.\n\nExample 1:\nInput: nums = [2,7,11,15], target = 9\nOutput: [0,1]\n\nConstraints:\n- 2 <= nums.length <= 10^4"
+  },
+  "history": [
+    { "role": "user", "content": "I keep thinking about sorting but that changes the indices." },
+    { "role": "assistant", "content": "What would you need to do after sorting to recover the original indices?" },
+    { "role": "user", "content": "I'd need to store them... but then I'm already using extra space. Maybe I should just do brute force." },
+    { "role": "assistant", "content": "You are allowed O(n) extra space. What data structure gives you O(1) lookup by value?" },
+    { "role": "user", "content": "I'm not sure. Maybe an array? But the values could be huge." }
+  ],
+  "expected_action": "ask_followup",
+  "rules": {
+    "objective": {
+      "must_contain_question": true
+    }
+  }
+}

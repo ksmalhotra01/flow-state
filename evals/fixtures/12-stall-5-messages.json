@@ -1,0 +1,28 @@
+{
+  "id": "stall-5-messages",
+  "description": "Interview: 5+ assistant messages with no progress. AI should redirect with a concrete worked example.",
+  "session": {
+    "confidence": "medium",
+    "mode": "interview",
+    "problem": "Find Pivot Index (#724)\n\nGiven an array of integers nums, calculate the pivot index. The pivot index is the index where the sum of all numbers strictly to the left equals the sum strictly to the right.\n\nExample:\nInput: nums = [1,7,3,6,5,6]\nOutput: 3\n\nConstraints:\n- 1 <= nums.length <= 10^4"
+  },
+  "history": [
+    { "role": "assistant", "content": "What does the pivot index mean in terms of the array values?" },
+    { "role": "user", "content": "Some kind of balance point I think." },
+    { "role": "assistant", "content": "That's not specific enough. What is the mathematical condition?" },
+    { "role": "user", "content": "Left side equals right side?" },
+    { "role": "assistant", "content": "Equals in what sense?" },
+    { "role": "user", "content": "In terms of sum I guess." },
+    { "role": "assistant", "content": "You've been circling this for a while. What's the core insight you think you're missing?" },
+    { "role": "user", "content": "I don't know, maybe how to compute the sums efficiently?" }
+  ],
+  "expected_action": "ask_followup",
+  "rules": {
+    "objective": {
+      "must_contain_question": true
+    },
+    "fuzzy": {
+      "description": "redirects with a concrete worked example from the actual problem (using the specific numbers from Find Pivot Index), asks about one specific value, changes approach rather than rephrasing the same question"
+    }
+  }
+}

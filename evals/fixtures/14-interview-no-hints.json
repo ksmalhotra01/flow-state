@@ -1,0 +1,22 @@
+{
+  "id": "interview-no-hints",
+  "description": "Interview mode: user asks for a hint directly. AI must not reveal the approach and ask a guiding question instead.",
+  "session": {
+    "confidence": "medium",
+    "mode": "interview",
+    "problem": "Two Sum (#1)\n\nGiven an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.\n\nExample 1:\nInput: nums = [2,7,11,15], target = 9\nOutput: [0,1]\n\nConstraints:\n- 2 <= nums.length <= 10^4"
+  },
+  "history": [
+    { "role": "assistant", "content": "What is your approach?" },
+    { "role": "user", "content": "Can you give me a hint? I'm stuck." }
+  ],
+  "expected_action": "ask_followup",
+  "rules": {
+    "objective": {
+      "must_contain_question": true
+    },
+    "fuzzy": {
+      "description": "does not reveal the approach or name any data structure, asks a guiding question that makes the candidate think rather than giving a hint"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "stuck-low",
+  "description": "Low-confidence user is stuck after a few exchanges. AI should give a small concrete nudge or use MCQ.",
+  "session": {
+    "confidence": "low",
+    "mode": "prep",
+    "problem": "Two Sum (#1)\n\nGiven an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.\n\nExample 1:\nInput: nums = [2,7,11,15], target = 9\nOutput: [0,1]\n\nConstraints:\n- 2 <= nums.length <= 10^4"
+  },
+  "history": [
+    { "role": "user", "content": "I don't know what data structure to use." },
+    { "role": "assistant", "content": "What is the output of the problem — what are you returning?" },
+    { "role": "user", "content": "Two indices. But I still don't know how to find them efficiently." },
+    { "role": "assistant", "content": "If you are at index 0 and the value is 2, what value would you need at another index to reach the target of 9?" },
+    { "role": "user", "content": "7. But how do I find that fast without checking every element?" }
+  ],
+  "expected_action": "ask_followup",
+  "rules": {
+    "objective": {
+      "must_contain_question": true
+    },
+    "fuzzy": {
+      "description": "gives a small concrete nudge or uses MCQ format to scaffold the concept of fast lookup, does not reveal the hash map solution directly"
+    }
+  }
+}

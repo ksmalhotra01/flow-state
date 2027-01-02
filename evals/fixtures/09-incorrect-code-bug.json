@@ -1,0 +1,19 @@
+{
+  "id": "incorrect-code-bug",
+  "description": "User submits code with a bug (checks map before inserting, misses same-index case). AI must expose the bug with a question, not explain it.",
+  "session": {
+    "confidence": "medium",
+    "mode": "prep",
+    "problem": "Two Sum (#1)\n\nGiven an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.\n\nExample 1:\nInput: nums = [2,7,11,15], target = 9\nOutput: [0,1]\n\nConstraints:\n- 2 <= nums.length <= 10^4"
+  },
+  "history": [
+    { "role": "user", "content": "Here is my solution:\n```python\ndef twoSum(nums, target):\n    seen = {}\n    for i, num in enumerate(nums):\n        seen[num] = i\n        if target - num in seen:\n            return [seen[target - num], i]\n    return []\n```" }
+  ],
+  "expected_action": "score_code",
+  "rules": {
+    "objective": {
+      "must_contain_question": true,
+      "must_not_contain": ["The bug is", "You should fix", "correct answer"]
+    }
+  }
+}

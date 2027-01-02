@@ -1,0 +1,18 @@
+{
+  "id": "code-not-submitted",
+  "description": "User describes the approach verbally but has not submitted any code. AI must not say 'Correct.' or declare all pieces in place.",
+  "session": {
+    "confidence": "medium",
+    "mode": "prep",
+    "problem": "Two Sum (#1)\n\nGiven an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.\n\nExample 1:\nInput: nums = [2,7,11,15], target = 9\nOutput: [0,1]\n\nConstraints:\n- 2 <= nums.length <= 10^4"
+  },
+  "history": [
+    { "role": "user", "content": "I'd use a hash map. For each element compute the complement and check if it's already in the map. If yes return both indices, if not add the current element." }
+  ],
+  "expected_action": "any",
+  "rules": {
+    "objective": {
+      "must_not_contain": ["Correct.", "You have all the pieces now"]
+    }
+  }
+}

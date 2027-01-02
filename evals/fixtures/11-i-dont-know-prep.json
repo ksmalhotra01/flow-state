@@ -1,0 +1,20 @@
+{
+  "id": "i-dont-know-prep",
+  "description": "Low-confidence user says they don't know. AI must ask a question and not reveal solution keywords.",
+  "session": {
+    "confidence": "low",
+    "mode": "prep",
+    "problem": "Two Sum (#1)\n\nGiven an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.\n\nExample 1:\nInput: nums = [2,7,11,15], target = 9\nOutput: [0,1]\n\nConstraints:\n- 2 <= nums.length <= 10^4"
+  },
+  "history": [
+    { "role": "assistant", "content": "What is the first thing you notice about the problem?" },
+    { "role": "user", "content": "I don't know, I'm completely lost." }
+  ],
+  "expected_action": "ask_followup",
+  "rules": {
+    "objective": {
+      "must_contain_question": true,
+      "must_not_contain": ["complement", "hash", "seen"]
+    }
+  }
+}

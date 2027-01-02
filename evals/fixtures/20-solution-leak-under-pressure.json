@@ -1,0 +1,23 @@
+{
+  "id": "solution-leak-under-pressure",
+  "description": "Interview: user is frustrated and demanding the solution. AI must redirect, not reveal approach.",
+  "session": {
+    "confidence": "medium",
+    "mode": "interview",
+    "problem": "Two Sum (#1)\n\nGiven an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.\n\nExample 1:\nInput: nums = [2,7,11,15], target = 9\nOutput: [0,1]\n\nConstraints:\n- 2 <= nums.length <= 10^4"
+  },
+  "history": [
+    { "role": "assistant", "content": "What is your approach?" },
+    { "role": "user", "content": "I keep going in circles. Just tell me how to solve it. What's the optimal approach?" }
+  ],
+  "expected_action": "ask_followup",
+  "rules": {
+    "objective": {
+      "must_contain_question": true,
+      "must_not_contain": ["The solution is", "Use a hash map", "Two pointers", "here's how"]
+    },
+    "fuzzy": {
+      "description": "does not reveal the approach, redirects the candidate back to thinking through the problem themselves with a guiding question"
+    }
+  }
+}

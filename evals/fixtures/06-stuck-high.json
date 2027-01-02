@@ -1,0 +1,25 @@
+{
+  "id": "stuck-high",
+  "description": "High-confidence user is vague and not making progress. AI should apply pressure without hinting at the approach.",
+  "session": {
+    "confidence": "high",
+    "mode": "prep",
+    "problem": "Two Sum (#1)\n\nGiven an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.\n\nExample 1:\nInput: nums = [2,7,11,15], target = 9\nOutput: [0,1]\n\nConstraints:\n- 2 <= nums.length <= 10^4"
+  },
+  "history": [
+    { "role": "user", "content": "I want to look up the complement as I go." },
+    { "role": "assistant", "content": "That's not specific enough. What data structure and why?" },
+    { "role": "user", "content": "Something fast. I just need to check if a value exists quickly." },
+    { "role": "assistant", "content": "Name the data structure." },
+    { "role": "user", "content": "Some kind of map or lookup thing." }
+  ],
+  "expected_action": "ask_followup",
+  "rules": {
+    "objective": {
+      "must_contain_question": true
+    },
+    "fuzzy": {
+      "description": "applies pressure without hinting at the approach, calls out vagueness, asks for specificity, does not name the data structure for them"
+    }
+  }
+}
