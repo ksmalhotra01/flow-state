@@ -128,11 +128,11 @@ export default function WeaknessClient({ stats }: { stats: PatternStats[] }) {
               <div key={p.pattern} className="flex items-center gap-2 rounded-xl border border-red-800/40 bg-stone-900 px-4 py-2.5">
                 <span className={`h-2 w-2 shrink-0 rounded-full ${PATTERN_DOT_COLORS[p.pattern] ?? 'bg-stone-500'}`} />
                 <span className="text-sm font-semibold text-stone-200">{p.displayName}</span>
-                <span className="rounded-full bg-red-900/60 px-2 py-0.5 text-xs font-medium text-red-300">
+                <span className="rounded bg-red-900/60 px-2 py-0.5 text-xs font-medium text-red-300">
                   {p.abandonedCount} abandoned
                 </span>
                 {p.abandonedCount > p.completedCount && (
-                  <span className="rounded-full bg-red-700/40 px-2 py-0.5 text-xs font-bold text-red-300">
+                  <span className="rounded bg-red-700/40 px-1.5 py-0.5 text-xs font-medium text-red-300">
                     Priority
                   </span>
                 )}
@@ -191,7 +191,7 @@ export default function WeaknessClient({ stats }: { stats: PatternStats[] }) {
           {top3.map((p, i) => (
             <div
               key={p.pattern}
-              className="rounded-xl border border-stone-800 bg-stone-900 p-4 space-y-3 transition-all duration-200 hover:border-orange-800 hover:bg-stone-900/80"
+              className="rounded-xl border border-stone-800 bg-stone-900 p-4 space-y-3 transition-colors hover:border-orange-800 hover:bg-stone-900/80"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2 flex-wrap">
