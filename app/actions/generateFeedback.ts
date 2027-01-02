@@ -1,10 +1,10 @@
 'use server'
 
-import { generateText } from 'ai'
 import { anthropic } from '@ai-sdk/anthropic'
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { feedbackLimiter } from '@/lib/ratelimit'
+import { loggedGenerate } from '@/lib/ai/loggedGenerate'
 
 export type Feedback = {
   communication: number
@@ -48,14 +48,16 @@ export async function generateFeedback(sessionId: string): Promise<Feedback | nu
     .map(m => `${m.role === 'user' ? 'Candidate' : 'Interviewer'}: ${m.content}`)
     .join('\n\n')
 
-  const { text } = await generateText({
-    model: anthropic('claude-haiku-4-5-20251001'),
-    temperature: 0.3,
-    maxOutputTokens: 600,
-    system: `You are a senior engineering manager scoring a technical interview. Return ONLY valid JSON, no commentary.`,
-    messages: [{
-      role: 'user',
-      content: `Score this interview transcript and return a JSON object with exactly these fields:
+  const { text } = await loggedGenerate(
+    supabase,
+    {
+      model: anthropic('claude-haiku-4-5-20251001'),
+      temperature: 0.3,
+      maxOutputTokens: 600,
+      system: `You are a senior engineering manager scoring a technical interview. Return ONLY valid JSON, no commentary.`,
+      messages: [{
+        role: 'user',
+        content: `Score this interview transcript and return a JSON object with exactly these fields:
 - communication: integer 1-5 — how clearly they explained their reasoning and approach. This is a text-based interface, so treat every candidate response as if it were spoken aloud. NEVER mention spelling, typos, or text clarity anywhere in the observations or improvements arrays. Only judge whether the ideas and logic were communicated clearly.
 - problemSolving: integer 1-5 — quality of approach, edge case awareness, ability to optimize
 - codeQuality: integer 1-5 — correctness, clarity, naming. Give 1 if no code was written.
@@ -68,8 +70,10 @@ Problem: ${session.problem}
 
 Transcript:
 ${transcript}`,
-    }],
-  })
+      }],
+    },
+    { action: 'generateFeedback', modelId: 'claude-haiku-4-5-20251001', sessionId: session.id, userId: user.id }
+  )
 
   let feedback: Feedback
   try {

@@ -25,7 +25,7 @@ export async function createSession(
   if (problem.trim().length > 10000) return { error: 'Problem text is too long (max 10,000 characters).' }
   if (!confidence) return { error: 'Please select your confidence level.' }
 
-  const { text: finalProblem } = await reconstructProblem(problem.trim())
+  const { text: finalProblem } = await reconstructProblem(problem.trim(), supabase, user.id)
 
   const { data, error } = await supabase
     .from('sessions')

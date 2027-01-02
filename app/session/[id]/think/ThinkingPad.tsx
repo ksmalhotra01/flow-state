@@ -15,26 +15,63 @@ import Nav from '@/app/components/Nav'
 import SessionSidebar, { type SessionSummary } from '@/app/components/SessionSidebar'
 import ContextPanel from '@/app/components/ContextPanel'
 import InterviewTimer from '@/app/components/InterviewTimer'
+import { parseQuestion, type ParsedQuestion } from '@/lib/parseQuestion'
 
 const CodeEditor = dynamic(() => import('@/app/components/CodeEditor'), { ssr: false })
 
 type MCQQuestion = { type: 'mcq'; question: string; options: string[] }
 type TFQuestion = { type: 'tf'; statement: string }
 type FillQuestion = { type: 'fill'; template: string }
-type ParsedQuestion = MCQQuestion | TFQuestion | FillQuestion
 
 function fixExponents(text: string): string {
   return text.replace(/\^(\d+)/g, (_, n) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[parseInt(n)] ?? `^${n}`)
 }
 
-function parseQuestion(content: string): ParsedQuestion | null {
-  const match = content.match(/```question\n([\s\S]*?)```/)
-  if (!match) return null
-  try {
-    return JSON.parse(match[1].trim()) as ParsedQuestion
-  } catch {
-    return null
-  }
+function ProblemText({ text }: { text: string }) {
+  return (
+    <ReactMarkdown
+      remarkPlugins={[remarkGfm]}
+      components={{
+        p({ children }) {
+          return <p className="mb-2 text-sm leading-relaxed text-stone-100 last:mb-0">{children}</p>
+        },
+        ul({ children }) {
+          return <ul className="mb-2 list-disc list-inside space-y-0.5">{children}</ul>
+        },
+        ol({ children }) {
+          return <ol className="mb-2 list-decimal list-inside space-y-0.5">{children}</ol>
+        },
+        li({ children }) {
+          return <li className="text-sm text-stone-200">{children}</li>
+        },
+        code(props) {
+          const { children, className } = props
+          const match = /language-(\w+)/.exec(className || '')
+          const isBlock = match || String(children).includes('\n')
+          if (isBlock) {
+            return (
+              <SyntaxHighlighter
+                style={oneDark}
+                language={match?.[1] ?? 'text'}
+                PreTag="div"
+                customStyle={{ borderRadius: '0.5rem', fontSize: '0.8rem', margin: '0.5rem 0' }}
+              >
+                {String(children).replace(/\n$/, '')}
+              </SyntaxHighlighter>
+            )
+          }
+          return (
+            <code className="rounded bg-stone-800 px-1 py-0.5 font-mono text-xs text-orange-300">{children}</code>
+          )
+        },
+        strong({ children }) {
+          return <strong className="font-semibold text-stone-100">{children}</strong>
+        },
+      }}
+    >
+      {fixExponents(text)}
+    </ReactMarkdown>
+  )
 }
 
 function MessageContent({ content }: { content: string }) {
@@ -234,7 +271,6 @@ export default function ThinkingPad({
   const [codeMode, setCodeMode] = useState(false)
   const [inputHeight, setInputHeight] = useState(240)
   const [timeUp, setTimeUp] = useState(false)
-  const [problemExpanded, setProblemExpanded] = useState(false)
   const [giveUpConfirm, setGiveUpConfirm] = useState(false)
   const [sessionEnded, setSessionEnded] = useState(false)
   const [feedback, setFeedback] = useState<Feedback | null>(null)
@@ -283,13 +319,13 @@ export default function ThinkingPad({
   const startProblemX = useRef(0)
   const startProblemWidth = useRef(320)
 
-  // Both panels persisted in localStorage — start true (matches server), sync after mount
-  const [showSidebar, setShowSidebar] = useState(true)
-  const [showContext, setShowContext] = useState(true)
+  // Both panels start collapsed — user preference persisted in localStorage
+  const [showSidebar, setShowSidebar] = useState(false)
+  const [showContext, setShowContext] = useState(false)
 
   useEffect(() => {
-    setShowSidebar(localStorage.getItem('flowstate-sidebar') !== 'false')
-    setShowContext(localStorage.getItem('flowstate-context') !== 'false')
+    setShowSidebar(localStorage.getItem('flowstate-sidebar') === 'true')
+    setShowContext(localStorage.getItem('flowstate-context') === 'true')
   }, [])
 
   function toggleSidebar() {
@@ -313,7 +349,7 @@ export default function ThinkingPad({
   }, [optimisticMessages])
 
   useEffect(() => {
-    if (mode !== 'interview' || feedback) return
+    if (feedback) return
     const last = optimisticMessages.findLast(m => m.role === 'assistant')
     if (last?.content.includes('That wraps up our session.')) {
       setTimeUp(true)
@@ -417,7 +453,7 @@ export default function ThinkingPad({
               <>
                 <div className="flex items-center justify-between">
                   <p className="text-lg font-semibold text-stone-100">Interview Scorecard</p>
-                  <span className={`rounded-full px-3 py-1 text-xs font-bold ${
+                  <span className={`rounded px-2 py-0.5 text-xs font-medium ${
                     feedback.verdict === 'Ready' ? 'bg-green-900 text-green-300'
                     : feedback.verdict === 'Getting Close' ? 'bg-yellow-900 text-yellow-300'
                     : 'bg-red-900 text-red-300'
@@ -527,13 +563,13 @@ export default function ThinkingPad({
           />
         )}
 
-        {/* Center column: problem + messages + input */}
+        {/* Center column: messages + input */}
         <div className="flex flex-1 flex-col overflow-hidden">
 
-          {/* Problem pinned at top */}
-          <div className="shrink-0 border-b border-stone-800 bg-stone-900 py-4">
-            <div className="mx-auto max-w-3xl px-4">
-              {mode === 'interview' ? (
+          {/* Interview header — timer and controls. Not shown in prep (problem is in left panel). */}
+          {mode === 'interview' && (
+            <div className="shrink-0 border-b border-stone-800 bg-stone-900 py-4">
+              <div className="mx-auto max-w-3xl px-4">
                 <div className="flex items-center gap-3">
                   <span className="text-xs font-medium text-red-400">
                     Interview
@@ -580,26 +616,9 @@ export default function ThinkingPad({
                     </button>
                   )}
                 </div>
-              ) : (
-                <>
-                  <div className="mb-2">
-                    <p className="text-xs font-medium text-stone-400">Problem</p>
-                  </div>
-                  <div className="border-l-2 border-orange-500 pl-3">
-                    <p className={`font-mono text-sm leading-relaxed text-stone-100 ${problemExpanded ? 'max-h-48 overflow-y-auto' : 'line-clamp-3'}`}>
-                      {problem}
-                    </p>
-                    <button
-                      onClick={() => setProblemExpanded(v => !v)}
-                      className="mt-1 text-xs text-orange-400 hover:text-orange-300 transition-colors"
-                    >
-                      {problemExpanded ? 'Show less ↑' : 'Show full problem ↓'}
-                    </button>
-                  </div>
-                </>
-              )}
+              </div>
             </div>
-          </div>
+          )}
 
           {/* Messages */}
           <div className="flex-1 overflow-y-auto py-8">
@@ -687,7 +706,7 @@ export default function ThinkingPad({
                 {isAbandoned ? (
                   <p className="text-sm text-red-400">This session was abandoned. No further input is allowed.</p>
                 ) : (
-                  <p className="text-sm text-yellow-400">This session is complete. Reason: Timed out.</p>
+                  <p className="text-sm text-stone-400">This session is complete.</p>
                 )}
                 <p className="text-xs text-stone-600">Start a new session from the dashboard.</p>
               </div>
@@ -757,21 +776,60 @@ export default function ThinkingPad({
 
         </div>
 
-        {/* Right column: problem panel (interview) or context panel (prep) */}
-        {mode === 'interview' ? (
-          <div style={{ width: problemPanelWidth }} className="relative flex shrink-0 flex-col border-l border-stone-800 bg-stone-900">
-            <div
-              onMouseDown={startProblemResize}
-              className="absolute left-0 top-0 z-10 h-full w-1 cursor-col-resize bg-transparent hover:bg-orange-500/40 transition-colors"
-            />
-            <div className="border-b border-stone-800 px-4 py-3">
-              <span className="text-xs font-medium text-stone-500">Problem</span>
-            </div>
-            <div className="flex-1 overflow-y-auto px-4 py-4">
-              <p className="font-mono text-sm leading-relaxed text-stone-200 whitespace-pre-wrap">{problem}</p>
-            </div>
+        {/* Right: problem panel — both modes */}
+        <div style={{ width: problemPanelWidth }} className="relative flex shrink-0 flex-col border-l border-stone-800 bg-stone-900">
+          <div
+            onMouseDown={startProblemResize}
+            className="absolute left-0 top-0 z-10 h-full w-1 cursor-col-resize bg-transparent hover:bg-orange-500/40 transition-colors"
+          />
+          <div className="flex items-center justify-between border-b border-stone-800 px-4 py-3 gap-2">
+            <span className="text-xs font-medium text-stone-500">Problem</span>
+            {mode !== 'interview' && (
+              <div className="flex items-center gap-2 shrink-0">
+                {feedback && !showFeedback && (
+                  <button
+                    onClick={() => setShowFeedback(true)}
+                    className="rounded px-2 py-0.5 text-xs font-semibold border border-stone-600 text-stone-300 hover:border-stone-400 hover:text-stone-100 transition-colors"
+                  >
+                    View Scorecard
+                  </button>
+                )}
+                {!isAbandoned && optimisticMessages.length > 0 && (
+                  giveUpConfirm ? (
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs text-stone-400">Abandon?</span>
+                      <button
+                        onClick={handleGiveUp}
+                        className="rounded px-2 py-0.5 text-xs font-semibold bg-red-700 text-white hover:bg-red-600 transition-colors"
+                      >
+                        Yes
+                      </button>
+                      <button
+                        onClick={() => setGiveUpConfirm(false)}
+                        className="rounded px-2 py-0.5 text-xs font-semibold text-stone-400 hover:text-stone-200 transition-colors"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      onClick={() => setGiveUpConfirm(true)}
+                      className="rounded px-2 py-0.5 text-xs font-semibold bg-red-700 text-white hover:bg-red-600 transition-colors"
+                    >
+                      I give up
+                    </button>
+                  )
+                )}
+              </div>
+            )}
           </div>
-        ) : (
+          <div className="flex-1 overflow-y-auto px-4 py-4">
+            <ProblemText text={problem} />
+          </div>
+        </div>
+
+        {/* Right: context panel — prep mode only, starts collapsed */}
+        {mode !== 'interview' && (
           <ContextPanel
             messages={optimisticMessages}
             isVisible={showContext}
