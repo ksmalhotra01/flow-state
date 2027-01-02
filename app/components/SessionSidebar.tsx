@@ -129,7 +129,7 @@ export default function SessionSidebar({ sessions, currentSessionId, isVisible, 
     >
       {/* Header */}
       <div className="flex items-center justify-between border-b border-stone-800 px-4 py-3">
-        <span className="text-sm font-bold tracking-wide text-stone-100">
+        <span className="text-sm font-medium text-stone-100">
           Sessions
         </span>
         <button
