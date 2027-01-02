@@ -1,5 +1,7 @@
 # FlowState
 
+**Live:** https://flow-state-rosy-ten.vercel.app/
+
 A mock technical interviewer that learns your weak patterns. It runs a 30-minute timed session with a fresh AI-generated problem, asks the questions a real interviewer would, and builds a weakness profile across your sessions so you know which patterns to practice next.
 
 <!-- screenshots to be added -->
@@ -68,6 +70,13 @@ UPSTASH_REDIS_REST_TOKEN=
 ```
 
 The Upstash variables are optional. If not set, rate limiting is disabled in development.
+
+Optional. Enables the "Try the demo" button on the login page:
+
+```
+DEMO_EMAIL=your_demo_account_email
+DEMO_PASSWORD=your_demo_account_password
+```
 
 ```bash
 npm run dev
