@@ -48,3 +48,15 @@ export async function logout() {
   await supabase.auth.signOut()
   redirect('/login')
 }
+
+export async function loginAsDemo(): Promise<AuthState> {
+  const email = process.env.DEMO_EMAIL
+  const password = process.env.DEMO_PASSWORD
+  if (!email || !password) return { error: 'Demo account not configured.' }
+
+  const supabase = await createClient()
+  const { error } = await supabase.auth.signInWithPassword({ email, password })
+  if (error) return { error: error.message }
+
+  redirect('/dashboard')
+}

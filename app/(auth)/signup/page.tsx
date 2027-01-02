@@ -21,7 +21,7 @@ export default function SignupPage() {
                 <path strokeLinecap="round" strokeLinejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
               </svg>
             </div>
-            <span className="text-xl font-bold tracking-tight text-white">FlowState</span>
+            <span className="text-xl font-semibold tracking-tight text-white">FlowState</span>
           </div>
           <p className="text-sm text-stone-500">Coding interview prep that teaches you to think</p>
         </div>

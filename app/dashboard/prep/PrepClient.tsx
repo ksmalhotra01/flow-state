@@ -12,7 +12,7 @@ const confidenceLevels = [
   { value: 'high', label: 'High', description: 'I know the approach' },
 ]
 
-export default function PrepClient({ sessions }: { sessions: SessionSummary[] }) {
+export default function PrepClient({ sessions, demoUser = false }: { sessions: SessionSummary[]; demoUser?: boolean }) {
   const [state, action, pending] = useActionState(createSession, undefined)
   const [problemValue, setProblemValue] = useState('')
   const [showSidebar, setShowSidebar] = useState(false)
@@ -45,7 +45,7 @@ export default function PrepClient({ sessions }: { sessions: SessionSummary[] })
         </div>
       )}
 
-      <Nav />
+      <Nav demoUser={demoUser} />
 
       <div className="flex flex-1 overflow-hidden">
 

@@ -13,5 +13,5 @@ export default async function UsagePage() {
     .order('created_at', { ascending: false })
     .limit(1000)
 
-  return <UsageClient logs={logs ?? []} />
+  return <UsageClient logs={logs ?? []} demoUser={user.email === process.env.DEMO_EMAIL} />
 }

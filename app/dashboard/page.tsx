@@ -11,7 +11,7 @@ export default async function DashboardPage() {
 
   return (
     <div className="flex h-screen flex-col bg-stone-950 text-stone-200">
-      <Nav />
+      <Nav demoUser={user.email === process.env.DEMO_EMAIL} />
 
       <div className="flex-1 overflow-y-auto">
         <div className="mx-auto max-w-2xl px-4 py-16">

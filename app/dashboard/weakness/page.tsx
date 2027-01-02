@@ -110,7 +110,7 @@ export default async function WeaknessPage() {
 
   return (
     <div className="flex h-screen flex-col bg-stone-950 text-stone-200">
-      <Nav />
+      <Nav demoUser={user.email === process.env.DEMO_EMAIL} />
       <div className="flex-1 overflow-y-auto">
         <WeaknessWrapper stats={stats} />
       </div>
