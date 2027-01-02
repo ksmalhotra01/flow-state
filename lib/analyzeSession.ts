@@ -1,6 +1,6 @@
-import { generateText } from 'ai'
 import { anthropic } from '@ai-sdk/anthropic'
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { loggedGenerate } from './ai/loggedGenerate'
 
 export const PATTERNS = [
   'prefix_sum', 'hashmap', 'two_pointers', 'sliding_window', 'binary_search',
@@ -53,18 +53,22 @@ export async function classifyPatternOnly(
   problem: string
 ): Promise<void> {
   try {
-    const { text } = await generateText({
-      model: anthropic('claude-haiku-4-5-20251001'),
-      temperature: 0.2,
-      maxOutputTokens: 30,
-      system: 'Return ONLY valid JSON, no markdown, no explanation.',
-      messages: [{
-        role: 'user',
-        content: `Identify the PRIMARY algorithmic pattern for this coding problem.
+    const { text } = await loggedGenerate(
+      supabase,
+      {
+        model: anthropic('claude-haiku-4-5-20251001'),
+        temperature: 0.2,
+        maxOutputTokens: 30,
+        system: 'Return ONLY valid JSON, no markdown, no explanation.',
+        messages: [{
+          role: 'user',
+          content: `Identify the PRIMARY algorithmic pattern for this coding problem.
 Problem: "${problem.slice(0, 400)}"
 Return exactly: {"pattern":"ONE_OF[${PATTERNS.join('|')}]"}`,
-      }],
-    })
+        }],
+      },
+      { action: 'classifyPattern', modelId: 'claude-haiku-4-5-20251001', sessionId, userId }
+    )
 
     const clean = text.replace(/```json\n?|```\n?/g, '').trim()
     const result = JSON.parse(clean) as { pattern: string }
@@ -102,14 +106,16 @@ export async function analyzeSession(
       .map(m => `${m.role === 'user' ? 'USER' : 'AI'}: ${m.content.slice(0, 300)}`)
       .join('\n\n')
 
-    const { text } = await generateText({
-      model: anthropic('claude-haiku-4-5-20251001'),
-      temperature: 0.2,
-      maxOutputTokens: 80,
-      system: 'Return ONLY valid JSON, no markdown, no explanation.',
-      messages: [{
-        role: 'user',
-        content: `Identify the PRIMARY algorithmic pattern used to solve this problem.
+    const { text } = await loggedGenerate(
+      supabase,
+      {
+        model: anthropic('claude-haiku-4-5-20251001'),
+        temperature: 0.2,
+        maxOutputTokens: 80,
+        system: 'Return ONLY valid JSON, no markdown, no explanation.',
+        messages: [{
+          role: 'user',
+          content: `Identify the PRIMARY algorithmic pattern used to solve this problem.
 
 Pattern disambiguation (commonly confused):
 - prefix_sum: uses a running cumulative sum to answer queries about subarrays or ranges. "Sum of elements to the left/right" is prefix_sum, NOT two_pointers.
@@ -123,8 +129,10 @@ Conversation:
 ${conversationText}
 
 Return exactly: {"pattern":"ONE_OF[${PATTERNS.join('|')}]","breakdown_point":"ONE_OF[${BREAKDOWN_POINTS.join('|')}]"}`,
-      }],
-    })
+        }],
+      },
+      { action: 'analyzeSession', modelId: 'claude-haiku-4-5-20251001', sessionId, userId }
+    )
 
     const clean = text.replace(/```json\n?|```\n?/g, '').trim()
     const result = JSON.parse(clean) as { pattern: string; breakdown_point: string }
