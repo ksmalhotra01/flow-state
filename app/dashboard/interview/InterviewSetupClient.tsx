@@ -97,7 +97,7 @@ export default function InterviewSetupClient() {
                 {DIFFICULTIES.map(({ value, label, description, color, accent, dot }) => (
                   <label
                     key={value}
-                    className={`group relative flex cursor-pointer flex-col rounded-xl border border-stone-700 bg-stone-900 p-4 transition-all ${color}`}
+                    className={`group relative flex cursor-pointer flex-col rounded-xl border border-stone-700 bg-stone-900 p-4 transition-colors ${color}`}
                   >
                     <input type="radio" name="difficulty" value={value} className="sr-only" />
                     <div className={`mb-2 h-1.5 w-1.5 rounded-full ${dot} opacity-60 group-has-checked:opacity-100`} />
