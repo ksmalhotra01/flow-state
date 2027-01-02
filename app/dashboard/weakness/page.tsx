@@ -32,8 +32,12 @@ function computeStats(rows: WeaknessRow[], outcomeMap: Map<string, string>): Pat
       r => outcomeMap.get(r.session_id) === 'abandoned' || outcomeMap.get(r.session_id) === 'timed_out'
     ).length
 
-    // Use completed entries for strength scoring; fall back to all entries for older sessions without outcome
-    const scoringEntries = completedEntries.length > 0 ? completedEntries : allSorted
+    // Use completed sessions for scoring. Fall back to sessions with no outcome (old data before
+    // outcome tracking). Only use allSorted as a last resort so we never produce NaN scores.
+    const legacyEntries = allSorted.filter(r => !outcomeMap.has(r.session_id))
+    const scoringEntries = completedEntries.length > 0 ? completedEntries
+      : legacyEntries.length > 0 ? legacyEntries
+      : allSorted
 
     const avgHintCount =
       scoringEntries.reduce((s, r) => s + r.hint_count, 0) / scoringEntries.length
