@@ -57,7 +57,7 @@ function buildActionBreakdown(logs: AiLog[]) {
     }))
 }
 
-export default function UsageClient({ logs }: { logs: AiLog[] }) {
+export default function UsageClient({ logs, demoUser = false }: { logs: AiLog[]; demoUser?: boolean }) {
   const totalCost = logs.reduce((s, l) => s + (l.cost_usd ?? 0), 0)
   const totalCalls = logs.length
   const successRate = totalCalls === 0
@@ -69,7 +69,7 @@ export default function UsageClient({ logs }: { logs: AiLog[] }) {
 
   return (
     <div className="min-h-screen bg-stone-950 text-stone-200">
-      <Nav />
+      <Nav demoUser={demoUser} />
       <div className="mx-auto max-w-5xl px-4 py-10 space-y-10">
 
         <h1 className="text-xl font-semibold text-stone-100">Usage — last 1000 calls</h1>

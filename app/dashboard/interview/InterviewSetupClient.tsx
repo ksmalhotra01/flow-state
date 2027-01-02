@@ -28,7 +28,7 @@ const PATTERNS = [
 
 const MAX_PATTERNS = 3
 
-export default function InterviewSetupClient() {
+export default function InterviewSetupClient({ demoUser = false }: { demoUser?: boolean }) {
   const [state, action, pending] = useActionState(startInterviewSession, undefined)
   const [selected, setSelected] = useState<string[]>([])
   const [open, setOpen] = useState(false)
@@ -71,7 +71,7 @@ export default function InterviewSetupClient() {
         </div>
       )}
 
-      <Nav />
+      <Nav demoUser={demoUser} />
 
       <div className="relative flex-1 overflow-y-auto">
         <div className="mx-auto max-w-xl px-4 py-16">

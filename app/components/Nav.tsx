@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { logout } from '@/app/actions/auth'
 
-export default function Nav({ locked = false }: { locked?: boolean }) {
+export default function Nav({ locked = false, demoUser = false }: { locked?: boolean; demoUser?: boolean }) {
   return (
     <nav className="shrink-0 flex items-center justify-between border-b border-stone-800 bg-stone-900 px-5 py-3">
 
@@ -24,6 +24,9 @@ export default function Nav({ locked = false }: { locked?: boolean }) {
           <span className="text-base font-semibold tracking-tight text-white transition-colors group-hover:text-stone-200">
             FlowState
           </span>
+          {demoUser && (
+            <span className="text-xs text-stone-600">demo</span>
+          )}
         </Link>
       )}
 

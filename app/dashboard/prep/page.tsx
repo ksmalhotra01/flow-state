@@ -22,5 +22,5 @@ export default async function PrepPage() {
   const patternBySession = new Map(weaknessRows?.map(r => [r.session_id, r.pattern as string]) ?? [])
   const sessionsWithPattern = (sessions ?? []).map(s => ({ ...s, pattern: patternBySession.get(s.id) }))
 
-  return <PrepClient sessions={sessionsWithPattern} />
+  return <PrepClient sessions={sessionsWithPattern} demoUser={user.email === process.env.DEMO_EMAIL} />
 }
